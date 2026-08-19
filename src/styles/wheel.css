@@ -1,0 +1,29 @@
+.wheel-panel { padding: 24px; border: 1px solid #dce4e0; border-radius: 18px; background: rgba(255,255,255,.78); box-shadow: 0 14px 40px rgba(31,61,56,.06); }
+.wheel-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; color: #60736f; font-size: 10px; font-weight: 800; letter-spacing: .13em; }
+.wheel-title strong { color: #173f3b; font-size: 18px; letter-spacing: 0; }
+.wheel { position: relative; width: 210px; height: 210px; margin: 0 auto 24px; display: grid; place-items: center; }
+.wheel__disc { position: absolute; inset: 0; border: 8px solid #fff; border-radius: 50%; box-shadow: 0 6px 20px rgba(24,55,51,.15); transition: background .4s ease; }
+.wheel__disc::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; background: repeating-conic-gradient(transparent 0 59deg, #fff 59deg 61deg); }
+.wheel__center { z-index: 1; width: 78px; height: 78px; border: 5px solid #fff; border-radius: 50%; color: #fff; background: #173f3b; font-size: 10px; font-weight: 800; letter-spacing: .08em; cursor: pointer; box-shadow: 0 4px 14px rgba(18,50,46,.3); }
+.wheel--spinning .wheel__disc { animation: wheelPulse .85s ease-in-out; }
+.wheel--spinning .wheel__center { animation: centerSpin .85s ease-in-out; }
+.category-list { display: grid; gap: 8px; }
+.category { min-height: 30px; padding: 4px 7px; display: grid; grid-template-columns: 10px 1fr 18px; align-items: center; gap: 9px; border-radius: 7px; border: 1px solid transparent; }
+.category--selected { border-color: #cdd8d4; background: #fff; animation: categoryPop .35s ease; }
+.category > span { width: 9px; height: 9px; border-radius: 50%; }
+.category p { margin: 0; color: #546864; font-size: 11px; font-weight: 700; }
+.category b { color: #34855a; }
+.wheel-panel > .spin-button { width: 100%; margin-top: 22px; }
+
+@keyframes wheelPulse { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(240deg) scale(1.04); } 100% { transform: rotate(720deg) scale(1); } }
+@keyframes centerSpin { 50% { transform: rotate(-20deg) scale(.92); } }
+@keyframes categoryPop { 50% { transform: scale(1.04); } }
+
+@media (max-width: 800px) {
+  .wheel-panel { padding: 18px; }
+  .wheel-title { margin-bottom: 10px; }
+  .wheel { width: 160px; height: 160px; margin-bottom: 14px; }
+  .wheel__center { width: 66px; height: 66px; }
+  .category-list { grid-template-columns: repeat(2, 1fr); }
+  .wheel-panel > .spin-button { margin-top: 14px; }
+}

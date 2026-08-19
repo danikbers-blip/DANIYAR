@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
+
+:root { font-family: 'Manrope', system-ui, sans-serif; color: #20302f; background: #f5f1e9; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button { font: inherit; }
+
+.game-shell { position: relative; min-height: 100vh; overflow: hidden; background: radial-gradient(circle at 78% 8%, #fff0dc 0, transparent 32%), #f5f1e9; }
+.game-header {
+  position: relative; z-index: 2; height: 78px; padding: 0 max(24px, calc((100vw - 1120px) / 2)); display: flex; align-items: center;
+  justify-content: space-between; border-bottom: 1px solid #dce4e0; background: rgba(255,255,255,.9);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand__die { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 11px; color: #fff; background: #df6b4f; }
+.brand div { display: grid; gap: 2px; }
+.brand strong { font-size: 14px; letter-spacing: .14em; }
+.brand small, .attempts small { color: #778985; font-size: 8px; font-weight: 800; letter-spacing: .14em; }
+.attempts { display: flex; align-items: center; gap: 10px; }
+.attempts strong { display: grid; place-items: center; min-width: 36px; height: 36px; border-radius: 50%; color: #fff; background: #173f3b; }
+.game-layout { position: relative; z-index: 1; width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 50px 0; display: grid; grid-template-columns: 290px 1fr; gap: 54px; align-items: start; }
+.card-zone { min-height: 610px; display: grid; place-items: center; }
+.spin-button { padding: 14px 24px; border: 0; border-radius: 11px; color: #fff; background: #173f3b; font-weight: 800; cursor: pointer; box-shadow: 0 8px 20px rgba(23,63,59,.14); transition: transform .15s, background .15s; }
+.spin-button:hover:not(:disabled) { transform: translateY(-2px); background: #245c56; }
+.spin-button:disabled { opacity: .55; cursor: wait; }
+
+.game-decor { position: absolute; z-index: 0; inset: 78px 0 0; pointer-events: none; }
+.decor-token { position: absolute; width: 92px; height: 92px; display: grid; place-items: center; align-content: center; gap: 5px; border: 1px solid rgba(255,255,255,.8); border-radius: 25px; background: rgba(255,255,255,.48); box-shadow: 0 16px 35px rgba(34,61,57,.06); backdrop-filter: blur(4px); opacity: .72; transform: rotate(var(--turn)); }
+.decor-token span { font-size: 31px; filter: saturate(.8); }
+.decor-token small { color: #69807c; font-size: 7px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.decor--geo { --turn: -11deg; top: 10%; left: max(12px, calc(50% - 690px)); border-bottom: 4px solid #2589d8; }
+.decor--fun { --turn: 9deg; top: 46%; left: max(-30px, calc(50% - 760px)); border-bottom: 4px solid #e6509a; }
+.decor--history { --turn: -7deg; bottom: 4%; left: max(25px, calc(50% - 650px)); border-bottom: 4px solid #f2c84b; }
+.decor--arts { --turn: 10deg; top: 8%; right: max(18px, calc(50% - 690px)); border-bottom: 4px solid #7655a5; }
+.decor--science { --turn: -8deg; top: 44%; right: max(-25px, calc(50% - 750px)); border-bottom: 4px solid #45a86b; }
+.decor--sports { --turn: 7deg; bottom: 4%; right: max(20px, calc(50% - 650px)); border-bottom: 4px solid #ee873f; }
+
+@media (max-width: 800px) {
+  .game-header { height: 68px; padding: 0 18px; }
+  .game-layout { width: min(620px, calc(100% - 28px)); padding: 28px 0 45px; grid-template-columns: 1fr; gap: 28px; }
+  .card-zone { min-height: 0; }
+  .brand small { display: none; }
+  .game-decor { inset: 68px 0 0; opacity: .42; }
+  .decor-token { width: 66px; height: 66px; border-radius: 18px; }
+  .decor-token span { font-size: 23px; }
+  .decor-token small { display: none; }
+  .decor--geo, .decor--history, .decor--science { left: -18px; }
+  .decor--fun, .decor--arts, .decor--sports { left: auto; right: -18px; }
+  .decor--geo, .decor--arts { top: 7%; bottom: auto; }
+  .decor--fun, .decor--science { top: 45%; bottom: auto; }
+  .decor--history, .decor--sports { top: auto; bottom: 5%; }
+}
