@@ -1,7 +1,7 @@
-.menu-shell { min-height: 100vh; padding: 50px 20px; display: grid; place-items: center; overflow: hidden; background: #eff4f1; }
+.menu-shell { min-height: 100vh; padding: 50px 20px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 20% 20%, #ffe2bd, transparent 32%), radial-gradient(circle at 80% 80%, #f4cfc3, transparent 35%), #f7ecdc; }
 .menu-auth-link { position: absolute; z-index: 2; top: 22px; right: 26px; padding: 10px 14px; border-radius: 10px; color: #fff; background: #173f3b; font-size: 12px; font-weight: 800; text-decoration: none; }
 .menu-glow { position: fixed; width: 700px; height: 700px; border-radius: 50%; background: conic-gradient(from 30deg, rgba(37,137,216,.14), rgba(230,80,154,.12), rgba(242,200,75,.14), rgba(118,85,165,.12), rgba(69,168,107,.14), rgba(238,135,63,.13), rgba(37,137,216,.14)); filter: blur(70px); animation: glowTurn 18s linear infinite; }
-.difficulty-menu { position: relative; z-index: 1; width: min(900px, 100%); padding: 45px clamp(20px, 5vw, 58px) 32px; border: 1px solid rgba(255,255,255,.9); border-radius: 30px; background: rgba(255,255,255,.82); box-shadow: 0 30px 90px rgba(28,58,53,.13); backdrop-filter: blur(18px); text-align: center; animation: menuIn .65s ease both; }
+.difficulty-menu { position: relative; z-index: 1; width: min(900px, 100%); padding: 45px clamp(20px, 5vw, 58px) 32px; border: 3px solid #e7b788; border-radius: 30px; background: rgba(255,253,248,.92); box-shadow: 10px 12px 0 rgba(137,79,48,.13); backdrop-filter: blur(18px); text-align: center; animation: menuIn .65s ease both; }
 .menu-wheel { width: 76px; height: 76px; margin: -82px auto 22px; padding: 7px; display: grid; place-items: center; border: 6px solid #fff; border-radius: 50%; background: conic-gradient(#2589d8 0 60deg,#e6509a 60deg 120deg,#f2c84b 120deg 180deg,#7655a5 180deg 240deg,#45a86b 240deg 300deg,#ee873f 300deg); box-shadow: 0 10px 25px rgba(25,57,52,.2); }
 .menu-wheel span { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #173f3b; font-size: 22px; font-weight: 800; }
 .menu-kicker { margin: 0; color: #65807b; font-size: 9px; font-weight: 800; letter-spacing: .2em; }
@@ -17,6 +17,7 @@
 .level-card p { margin: 9px 0 auto; color: #758783; font-size: 11px; line-height: 1.5; }
 .level-card b { margin-top: 18px; color: var(--level-color); font-size: 11px; }
 .menu-categories { margin-top: 25px; display: flex; justify-content: center; gap: 8px; }
+.quiz-event { margin: -17px auto 23px; color: #b84f35; font-size: 9px; font-weight: 900; letter-spacing: .1em; }.custom-question { margin-top: 16px; padding: 15px; display: grid; gap: 7px; border-radius: 13px; background: #fff7e9; text-align: left; }.custom-question > div { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }.custom-question input, .custom-question select { min-width: 0; height: 36px; padding: 0 9px; border: 1px solid #dfd2c2; border-radius: 7px; background: #fff; font: inherit; font-size: 10px; }.custom-question button { height: 37px; border: 0; border-radius: 8px; color: #fff; background: #b84f35; font-size: 10px; font-weight: 800; cursor: pointer; }.custom-question > span { color: #36805d; font-size: 9px; }
 .menu-categories span { width: 7px; height: 7px; border-radius: 50%; }
 
 @keyframes menuIn { from { opacity: 0; transform: translateY(20px) scale(.97); } }

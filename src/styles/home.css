@@ -1,0 +1,120 @@
+.home-shell {
+  position: relative;
+  min-height: 100vh;
+  padding: 46px 20px 70px;
+  overflow: hidden;
+  background: #eff4f1;
+}
+
+.home-glow {
+  position: absolute;
+  top: -260px;
+  left: 50%;
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
+  background: conic-gradient(rgba(37,137,216,.13), rgba(230,80,154,.1), rgba(69,168,107,.14), rgba(238,135,63,.12), rgba(37,137,216,.13));
+  filter: blur(78px);
+  transform: translateX(-50%);
+}
+
+.home-signup,
+.home-about {
+  position: relative;
+  z-index: 1;
+  width: min(980px, 100%);
+  margin: 0 auto;
+}
+
+.home-signup {
+  padding-top: 75px;
+  display: grid;
+  justify-items: center;
+}
+
+.home-welcome,
+.home-about__kicker {
+  margin: 0 0 14px;
+  color: #65807b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+
+.home-scroll-link {
+  margin-top: 18px;
+  color: #48645f;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.home-about {
+  margin-top: 90px;
+  text-align: center;
+}
+
+.home-about h2 {
+  max-width: 650px;
+  margin: 0 auto 15px;
+  color: #193936;
+  font-size: clamp(32px, 5vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.home-about__intro {
+  max-width: 690px;
+  margin: 0 auto;
+  color: #657a76;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.home-game-grid {
+  margin-top: 38px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  text-align: left;
+}
+
+.home-game-card {
+  padding: 25px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 20px;
+  background: rgba(255,255,255,.86);
+  box-shadow: 0 18px 45px rgba(28,58,53,.08);
+}
+
+.home-game-card--quiz { border-color: #f2c9aa; background: #fff8ef; }
+.home-game-card--alias { border-color: #d9ccef; border-radius: 34px 12px 34px 12px; background: #f8f3ff; }
+.home-game-card--wall { border-color: #b9dedc; background: #effafa; }
+.home-game-card--blast { border-color: #c8d5ff; border-radius: 12px; background: #f1f5ff; }
+
+.home-game-card > span {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: #fff;
+  background: #df6b4f;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.home-game-card:nth-child(2) > span { background: #7655a5; }
+.home-game-card:nth-child(3) > span { background: #2589d8; }
+.home-game-card:nth-child(4) > span { background: #5477e8; }
+.home-game-card h3 { margin: 17px 0 8px; color: #203f3b; font-size: 19px; }
+.home-game-card p { margin: 0; color: #70837f; font-size: 13px; line-height: 1.6; }
+.home-about__hint { margin: 27px 0 0; color: #315d55; font-size: 13px; font-weight: 800; }
+
+@media (max-width: 720px) {
+  .home-shell { padding: 30px 14px 50px; }
+  .home-signup { padding-top: 55px; }
+  .home-about { margin-top: 65px; }
+  .home-game-grid { grid-template-columns: 1fr; gap: 11px; }
+  .home-game-card { padding: 20px; }
+}

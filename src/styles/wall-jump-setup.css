@@ -1,0 +1,32 @@
+.wall-setup-shell { min-height: 100vh; padding: 30px 16px; display: grid; place-items: center; background: repeating-linear-gradient(135deg, #132c36 0 18px, #173642 18px 36px); }
+.wall-setup-card { position: relative; width: min(760px, 100%); padding: 36px; border: 4px solid #255565; border-radius: 22px; background: #edf9f8; box-shadow: 10px 12px 0 rgba(5,24,30,.4); text-align: center; }
+.wall-setup-back { position: absolute; top: 18px; left: 20px; color: #426a68; font-size: 11px; font-weight: 800; text-decoration: none; }
+.wall-setup-kicker { margin: 0; color: #287f78; font-size: 9px; font-weight: 900; letter-spacing: .17em; }
+.wall-setup-card h1 { margin: 8px 0; color: #183941; font-size: clamp(31px, 6vw, 48px); letter-spacing: -.05em; }
+.wall-setup-intro { margin: 0 0 27px; color: #66807e; font-size: 13px; }
+.wall-choice { margin: 0 0 22px; padding: 0; border: 0; text-align: left; }
+.wall-choice legend { margin-bottom: 10px; color: #294b4c; font-size: 12px; font-weight: 900; }
+.wall-character-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.wall-character-grid button, .wall-map-grid button { min-width: 0; padding: 13px; display: grid; justify-items: center; border: 2px solid #d3e1de; border-radius: 14px; color: #294541; background: #fff; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.wall-character-grid button:hover, .wall-map-grid button:hover { transform: translateY(-3px); }
+.wall-character-grid button.is-selected, .wall-map-grid button.is-selected { border-color: #287f78; box-shadow: 0 0 0 3px rgba(40,127,120,.13); }
+.wall-character-grid button:disabled { filter: grayscale(1); opacity: .55; cursor: not-allowed; }
+.wall-character-grid strong, .wall-map-grid strong { margin-top: 8px; font-size: 12px; }
+.wall-character-grid small, .wall-map-grid small { margin-top: 2px; color: #82918e; font-size: 9px; }
+.wall-monkey-preview { position: relative; width: 50px; height: 44px; display: block; border: 4px solid; border-radius: 14px; box-shadow: -10px 4px 0 -3px currentColor, 10px 4px 0 -3px currentColor; }
+.wall-monkey-preview i { position: absolute; right: 4px; bottom: 4px; width: 27px; height: 19px; border-radius: 8px; }
+.wall-monkey-preview b { position: absolute; top: 10px; right: 8px; width: 4px; height: 4px; box-shadow: 8px 0 0 currentColor; }
+.wall-map-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.wall-map-grid button { padding: 8px 8px 12px; }
+.wall-map-grid button > span { width: 100%; height: 58px; border-radius: 8px; box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); }
+.wall-start-button { width: 100%; height: 52px; border: 0; border-radius: 12px; color: #183941; background: #f6c445; box-shadow: 0 5px 0 #bd8b22; font-weight: 900; cursor: pointer; }
+.wall-start-button:hover { background: #ffd75e; }
+
+@media (max-width: 600px) {
+  .wall-setup-shell { padding: 14px 10px; }
+  .wall-setup-card { padding: 52px 15px 22px; border-radius: 16px; }
+  .wall-character-grid { gap: 6px; }
+  .wall-character-grid button { padding: 10px 5px; }
+  .wall-map-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .wall-map-grid button > span { height: 43px; }
+}

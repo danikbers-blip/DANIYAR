@@ -1,0 +1,47 @@
+.blast-shell { min-height: 100vh; padding: 24px 16px 45px; display: grid; place-items: start center; background: linear-gradient(rgba(84,119,232,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(84,119,232,.07) 1px, transparent 1px), radial-gradient(circle at 75% 8%, #c9d8ff, transparent 32%), #eaf0ff; background-size: 32px 32px, 32px 32px, auto, auto; }
+.blast-game { position: relative; width: min(620px, 100%); }
+.blast-game--combo .blast-board { animation: blastCombo .35s ease; }.blast-game--combo .blast-title span { color: #b15ee5; font-weight: 800; }
+.blast-header { height: 62px; padding: 0 18px; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 22px; border: 2px solid #b9c8f7; border-radius: 12px; background: rgba(248,250,255,.94); box-shadow: 6px 7px 0 rgba(70,105,216,.13); }
+.blast-header > a { color: #536965; font-size: 12px; font-weight: 800; text-decoration: none; }
+.blast-header > div { display: grid; min-width: 58px; text-align: center; }
+.blast-header small { color: #8a9996; font-size: 8px; font-weight: 800; letter-spacing: .13em; }
+.blast-header strong { color: #203f3b; font-size: 19px; }
+.blast-title { margin: 24px 0 18px; text-align: center; }
+.blast-title p { margin: 0; color: #5477e8; font-size: 9px; font-weight: 800; letter-spacing: .18em; }
+.blast-title h1 { margin: 5px 0; color: #213d39; font-size: clamp(31px, 7vw, 45px); letter-spacing: -.045em; }
+.blast-title span { color: #768783; font-size: 12px; }
+.blast-board { width: min(510px, 100%); aspect-ratio: 1; margin: 0 auto; padding: 10px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; border: 4px solid #718ce6; border-radius: 14px; background: #c8d3f0; box-shadow: inset 0 2px 7px rgba(25,57,92,.14), 8px 9px 0 rgba(70,105,216,.16); }
+.blast-board button { min-width: 0; padding: 0; border: 0; border-radius: 7px; background: #f8faf9; cursor: pointer; transition: transform .1s, background .1s; }
+.blast-board button:hover { transform: scale(.94); }
+.blast-board button.is-filled { background: linear-gradient(145deg, #6384ef, #4669d8); box-shadow: inset 0 -3px 0 rgba(27,53,135,.18), inset 0 2px 0 rgba(255,255,255,.28); }
+.blast-board button.is-preview { background: #9eb3f4; }
+.blast-tray { min-height: 116px; margin-top: 20px; padding: 14px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 10px; border: 1px solid #dce4e1; border-radius: 20px; background: rgba(255,255,255,.88); }
+.blast-piece { min-width: 0; width: fit-content; margin: auto; padding: 8px; display: grid; gap: 4px; border: 2px solid transparent; border-radius: 13px; background: transparent; cursor: grab; touch-action: none; }
+.blast-piece--selected { border-color: #5477e8; background: #eef2ff; transform: translateY(-5px); }
+.blast-piece span { width: clamp(19px, 5vw, 27px); aspect-ratio: 1; border-radius: 5px; }
+.blast-piece span.is-block { box-shadow: inset 0 -3px 0 rgba(27,53,75,.18), inset 0 2px 0 rgba(255,255,255,.25); }
+.blast-piece { position: relative; }.blast-piece em { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 17px; font-style: normal; pointer-events: none; text-shadow: 0 2px 3px rgba(28,31,61,.4); }
+.blast-piece-slot { min-height: 72px; border-radius: 13px; background: #f3f6f5; }
+.blast-help { margin: 14px auto 0; color: #788985; font-size: 11px; line-height: 1.5; text-align: center; }
+.blast-shuffle { margin: 9px auto 0; padding: 8px 12px; display: block; border: 1px solid #b9c8f7; border-radius: 9px; color: #4669d8; background: #f8faff; font-size: 10px; font-weight: 800; cursor: pointer; }.blast-shuffle:disabled { opacity: .45; cursor: default; }
+.blast-drag-ghost { position: fixed; z-index: 20; pointer-events: none; transform: translate(-50%, -120%); filter: drop-shadow(0 12px 10px rgba(27,53,75,.22)); }
+.blast-piece--ghost { padding: 0; }
+.blast-overlay { position: fixed; z-index: 30; inset: 0; padding: 20px; display: grid; place-items: center; background: rgba(24,47,44,.62); backdrop-filter: blur(5px); }
+.blast-result { width: min(390px, 100%); padding: 35px; display: grid; justify-items: center; border-radius: 25px; background: #fff; box-shadow: 0 30px 80px rgba(19,39,36,.25); text-align: center; }
+.blast-result > span { width: 62px; height: 62px; display: grid; place-items: center; border-radius: 18px; color: #fff; background: #5477e8; font-size: 28px; }
+.blast-result p { margin: 20px 0 5px; color: #80908c; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.blast-result h2 { margin: 0 0 22px; color: #203f3b; font-size: 35px; }
+.blast-result button { width: 100%; height: 49px; border: 0; border-radius: 11px; color: #fff; background: #263f3b; font-weight: 800; cursor: pointer; }
+.blast-result a { margin-top: 17px; color: #6f807c; font-size: 12px; font-weight: 800; text-decoration: none; }
+.game-tile--blast > span { background: #5477e8; }
+@keyframes blastCombo { 50% { transform: scale(1.015); box-shadow: 0 0 35px rgba(177,94,229,.45); } }
+
+@media (max-width: 520px) {
+  .blast-shell { padding: 12px 10px 30px; }
+  .blast-header { height: 56px; gap: 8px; }
+  .blast-title { margin: 17px 0 13px; }
+  .blast-board { gap: 3px; padding: 7px; border-radius: 18px; }
+  .blast-board button { border-radius: 5px; }
+  .blast-tray { min-height: 98px; margin-top: 13px; padding: 9px; }
+  .blast-piece { gap: 3px; padding: 5px; }
+}

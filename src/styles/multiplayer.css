@@ -1,5 +1,5 @@
 :root { --player-0: #df6b4f; --player-1: #287f78; --player-2: #6e5aa7; --player-3: #d49b31; --player-4: #3f7fb5; --player-5: #bd5f8c; }
-.setup-shell { min-height: 100vh; padding: 45px 16px; display: grid; place-items: center; background: radial-gradient(circle at 50% 10%, #fff4df, transparent 42%), #f5f1e9; }
+.setup-shell { min-height: 100vh; padding: 45px 16px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(223,107,79,.08) 25%, transparent 25%) 0 0 / 32px 32px, radial-gradient(circle at 50% 10%, #fff1d5, transparent 45%), #f5ead9; }
 .setup-card { width: min(560px, 100%); padding: 38px; border: 1px solid #eadfce; border-radius: 26px; background: rgba(255,255,255,.92); box-shadow: 0 28px 80px rgba(74,54,34,.12); text-align: center; }
 .battle-mark { width: 62px; height: 62px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 18px; color: #fff; background: #df6b4f; font-size: 27px; box-shadow: 0 10px 24px rgba(223,107,79,.24); }
 .setup-card h1 { margin: 9px 0; color: #293b38; font-size: clamp(30px, 5vw, 42px); letter-spacing: -.04em; }
@@ -11,7 +11,7 @@
 .player-inputs label { display: flex; align-items: center; gap: 9px; }
 .player-inputs span { flex: none; width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; color: #fff; font-size: 12px; font-weight: 800; }
 .player-inputs input { min-width: 0; width: 100%; height: 43px; padding: 0 12px; border: 1px solid #d9e1de; border-radius: 9px; color: #2c403c; font: inherit; }
-.setup-next { width: 100%; height: 49px; border: 0; border-radius: 11px; color: #fff; background: #263f3b; font-weight: 800; cursor: pointer; }
+.setup-next { width: 100%; height: 49px; border: 0; border-radius: 11px; color: #fff; background: #c9553a; font-weight: 800; cursor: pointer; box-shadow: 0 5px 0 #8f3827; }
 .game-sidebar { display: grid; gap: 14px; }
 .scoreboard { padding: 16px; border: 1px solid #dce4e0; border-radius: 16px; background: rgba(255,255,255,.82); }
 .scoreboard > p { margin: 0 0 10px; color: #7a8986; font-size: 9px; font-weight: 800; letter-spacing: .14em; }

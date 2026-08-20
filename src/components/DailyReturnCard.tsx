@@ -30,7 +30,7 @@ export function DailyReturnCard() {
       </div>
       <div className="daily-return__challenge">
         <small>ЗАДАНИЕ ДНЯ</small>
-        <p>{dailyReturn?.challenge ?? 'Готовим новое задание…'}</p>
+        <p>{dailyReturn?.challenge ?? 'Готовим новое задание…'}{dailyReturn?.reward ? ` · +${dailyReturn.reward} монет` : ''}</p>
       </div>
       {dailyReturn && <Link href={dailyReturn.challengePath}>Выполнить →</Link>}
     </section>

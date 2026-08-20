@@ -81,3 +81,4 @@
 @media (prefers-reduced-motion: reduce) {
   .card-stack, .start-card, .fact-card, .option { animation-duration: .01ms !important; }
 }
+.fifty-button { margin-left: 8px; padding: 8px 11px; border: 1px solid #e2b65c; border-radius: 9px; color: #875f13; background: #fff7d8; font-size: 10px; font-weight: 800; cursor: pointer; }.fifty-button:disabled { opacity: .45; cursor: default; }.option--hidden { visibility: hidden; }

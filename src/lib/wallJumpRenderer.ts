@@ -1,6 +1,9 @@
-import { drawDetailedBackground, drawDetailedPlayer } from './wallJumpArt';
+import { drawDetailedBackground } from './wallJumpArt';
+import { drawPixelMonkey } from './wallJumpCharacterArt';
 import type { WallJumpEngine, WallJumpSnapshot } from './wallJumpEngine';
-import { coinsNear, pieceVerticalOffset, spikesNear, wallPiecesNear } from './wallJumpLevel';
+import type { MonkeyId } from './wallJumpCustomization';
+import { drawWallExtras } from './wallJumpExtrasArt';
+import { coinsNear, isWallSolid, pieceVerticalOffset, spikeTiming, spikesNear, wallPiecesNear } from './wallJumpLevel';
 
 const HEIGHT = 640;
 
@@ -10,6 +13,8 @@ function screenY(worldY: number, cameraBottom: number) {
 
 function drawFloatingWalls(context: CanvasRenderingContext2D, snapshot: WallJumpSnapshot) {
   for (const piece of wallPiecesNear(snapshot.cameraBottom, snapshot.cameraBottom + HEIGHT)) {
+    context.save();
+    context.globalAlpha = isWallSolid(piece, snapshot.elapsed) ? 1 : .22;
     const movementY = pieceVerticalOffset(piece, snapshot.elapsed);
     const movementX = Math.sin(snapshot.elapsed * .9 + piece.id) * 4;
     const x = piece.side === -1 ? movementX : snapshot.worldWidth - 48 + movementX;
@@ -44,24 +49,49 @@ function drawFloatingWalls(context: CanvasRenderingContext2D, snapshot: WallJump
     context.fillStyle = '#78be91';
     context.fillRect(x + 13, top - 5, 4, 7);
     context.fillRect(x + 33, top - 8, 5, 10);
+    if (piece.index >= 4 && piece.index % 7 === 0) {
+      context.fillStyle = '#263f3b';
+      context.fillRect(x + 21, top + 52, 4, 22);
+      context.fillRect(x + 13, top + 71, 10, 4);
+      context.fillRect(x + 24, top + 71, 9, 4);
+    }
+    context.restore();
   }
 }
 
 function drawSpikes(context: CanvasRenderingContext2D, snapshot: WallJumpSnapshot) {
-  context.fillStyle = '#ef5d60';
   for (const spike of spikesNear(snapshot.cameraBottom, snapshot.cameraBottom + HEIGHT)) {
     const movementY = Math.sin(snapshot.elapsed * 1.25 + spike.pieceId * 1.7) * 7;
     const movementX = Math.sin(snapshot.elapsed * .9 + spike.pieceId) * 4;
+    const timing = spikeTiming(spike, snapshot.elapsed);
+    const extension = timing.extension;
     const y = screenY(spike.y + movementY, snapshot.cameraBottom);
     for (let offset = -28; offset <= 28; offset += 14) {
       const edge = spike.side === -1 ? 45 + movementX : snapshot.worldWidth - 48 + movementX;
-      const point = spike.side === -1 ? edge + 18 : edge - 18;
+      const direction = spike.side === -1 ? 1 : -1;
+      const point = edge + direction * (2 + extension * 20);
+      context.fillStyle = extension > .65 ? '#ef5d60' : '#9e4650';
       context.beginPath();
       context.moveTo(edge, y + offset - 7);
       context.lineTo(point, y + offset);
       context.lineTo(edge, y + offset + 7);
       context.fill();
     }
+    if (extension < .25) {
+      const warningX = spike.side === -1 ? 48 + movementX : snapshot.worldWidth - 51 + movementX;
+      context.fillStyle = '#5b303b';
+      context.fillRect(warningX - 2, y - 34, 4, 68);
+    }
+
+    const timerWidth = 44;
+    const timerX = spike.side === -1 ? 73 + movementX : snapshot.worldWidth - 73 - timerWidth + movementX;
+    context.fillStyle = timing.isVisible ? 'rgba(129,38,48,.9)' : 'rgba(31,100,91,.9)';
+    context.fillRect(timerX, y - 10, timerWidth, 20);
+    context.fillStyle = '#fff';
+    context.font = 'bold 10px Manrope, sans-serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillText(`${timing.isVisible ? '▲' : '○'} ${timing.secondsUntilToggle.toFixed(1)}`, timerX + timerWidth / 2, y);
   }
 }
 
@@ -73,22 +103,24 @@ function drawCoins(context: CanvasRenderingContext2D, snapshot: WallJumpSnapshot
     context.save();
     context.translate(coin.x, y);
     context.scale(pulse, 1);
-    context.fillStyle = '#d89b22';
-    context.fillRect(-9, -11, 18, 22);
+    context.fillStyle = '#9b6722';
+    context.fillRect(-8, -10, 5, 5);
     context.fillStyle = '#f6c445';
-    context.fillRect(-7, -9, 14, 18);
+    context.fillRect(-5, -8, 6, 17);
+    context.fillRect(0, 5, 10, 6);
     context.fillStyle = '#ffe88c';
-    context.fillRect(-2, -6, 4, 12);
+    context.fillRect(-2, -6, 3, 11);
     context.restore();
   }
 }
 
-export function drawWallJump(context: CanvasRenderingContext2D, snapshot: WallJumpSnapshot, engine: WallJumpEngine) {
-  drawDetailedBackground(context, snapshot);
+export function drawWallJump(context: CanvasRenderingContext2D, snapshot: WallJumpSnapshot, engine: WallJumpEngine, character: MonkeyId, startTheme: number) {
+  drawDetailedBackground(context, snapshot, startTheme);
   drawFloatingWalls(context, snapshot);
   drawSpikes(context, snapshot);
   drawCoins(context, snapshot, engine);
-  drawDetailedPlayer(context, snapshot, screenY(snapshot.y, snapshot.cameraBottom));
+  drawWallExtras(context, snapshot, (id) => engine.isPowerUpCollected(id), (id) => engine.isChestOpened(id));
+  drawPixelMonkey(context, snapshot, screenY(snapshot.y, snapshot.cameraBottom), character);
 }
 
 export const WALL_JUMP_HEIGHT = HEIGHT;

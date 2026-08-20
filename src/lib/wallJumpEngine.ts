@@ -1,4 +1,5 @@
-import { coinsNear, pieceVerticalOffset, spikesNear, wallPiecesNear } from './wallJumpLevel';
+import { coinsNear, isWallSolid, pieceVerticalOffset, spikeExtension, spikesNear, wallPiecesNear } from './wallJumpLevel';
+import { WallJumpBonusState } from './wallJumpBonusState';
 
 export type WallSide = -1 | 1;
 
@@ -15,10 +16,16 @@ export type WallJumpSnapshot = {
   isGameOver: boolean;
   elapsed: number;
   worldWidth: number;
+  shield: boolean;
+  magnetSeconds: number;
+  bonusFlips: number;
 };
 
 const LEFT_EDGE = 48;
 const PLAYER_HALF = 12;
+const AIR_GRAVITY = 519.513;
+const JUMP_SPEED_Y = 380;
+const WALL_CROSSING_TIME = 1.08;
 
 export class WallJumpEngine {
   private worldWidth = 360;
@@ -34,6 +41,7 @@ export class WallJumpEngine {
   private coins = 0;
   private isGameOver = false;
   private elapsed = 0;
+  private readonly bonuses = new WallJumpBonusState();
   private readonly collectedCoins = new Set<number>();
 
   setWorldWidth(width: number) {
@@ -46,17 +54,19 @@ export class WallJumpEngine {
     if (this.isGameOver) return;
 
     if (this.attachedWall !== 0) {
-      const jumpSpeed = this.worldWidth - LEFT_EDGE * 2 - PLAYER_HALF * 2;
+      const jumpDistance = this.worldWidth - LEFT_EDGE * 2 - PLAYER_HALF * 2;
+      const jumpSpeed = jumpDistance / WALL_CROSSING_TIME;
       this.velocityX = this.attachedWall === -1 ? jumpSpeed : -jumpSpeed;
-      this.velocityY = 420;
+      this.velocityY = JUMP_SPEED_Y;
       this.facing = this.attachedWall === -1 ? 1 : -1;
       this.attachedWall = 0;
       return;
     }
 
-    if (!this.canFlip) return;
+    if (!this.canFlip && !this.bonuses.hasBonusFlip()) return;
+    if (!this.canFlip) this.bonuses.useBonusFlip();
     this.velocityX = this.velocityX === 0 ? -this.facing * (this.worldWidth - 120) : -this.velocityX;
-    this.velocityY = Math.max(this.velocityY, 60) + 80;
+    this.velocityY = Math.min(Math.max(this.velocityY + 110, 220), 430);
     this.facing = this.velocityX > 0 ? 1 : -1;
     this.canFlip = false;
   }
@@ -75,7 +85,7 @@ export class WallJumpEngine {
         this.attachedWall = 0;
       }
     } else {
-      this.velocityY -= (680 + Math.min(score * 0.25, 150)) * deltaTime;
+      this.velocityY -= AIR_GRAVITY * deltaTime;
       this.x += this.velocityX * deltaTime;
       this.y += this.velocityY * deltaTime;
       this.rotation += Math.sign(this.velocityX) * 6.8 * deltaTime;
@@ -84,7 +94,9 @@ export class WallJumpEngine {
 
     this.maxHeight = Math.max(this.maxHeight, this.y);
     this.collectNearbyCoins();
-    if (this.attachedWall !== 0 && this.touchesSpike(this.attachedWall, this.y)) this.isGameOver = true;
+    this.coins += this.bonuses.collect(this.x, this.y, this.elapsed, this.worldWidth);
+    if (this.bonuses.touchesEnemy(this.x, this.y, this.elapsed, this.worldWidth)) this.hitHazard();
+    if (this.attachedWall !== 0 && this.touchesSpike(this.attachedWall, this.y)) this.hitHazard();
     if (this.y < this.cameraBottom() - 60) this.isGameOver = true;
   }
 
@@ -95,12 +107,16 @@ export class WallJumpEngine {
       score: Math.max(0, Math.floor((this.maxHeight - 100) / 10)),
       coins: this.coins, cameraBottom: this.cameraBottom(), isGameOver: this.isGameOver,
       elapsed: this.elapsed, worldWidth: this.worldWidth,
+      shield: this.bonuses.shield, magnetSeconds: this.bonuses.magnetSeconds(this.elapsed), bonusFlips: this.bonuses.bonusFlips,
     };
   }
 
   isCoinCollected(id: number) {
     return this.collectedCoins.has(id);
   }
+
+  isPowerUpCollected(id: number) { return this.bonuses.isPowerUpCollected(id); }
+  isChestOpened(id: number) { return this.bonuses.isChestOpened(id); }
 
   private cameraBottom() {
     return Math.max(0, this.maxHeight - 360);
@@ -124,23 +140,29 @@ export class WallJumpEngine {
   private touchesSpike(side: WallSide, y: number) {
     return spikesNear(y - 45, y + 45).some((spike) => {
       const spikeY = spike.y + Math.sin(this.elapsed * 1.25 + spike.pieceId * 1.7) * 7;
-      return spike.side === side && Math.abs(spikeY - y) < 38;
+      return spike.side === side && spikeExtension(spike, this.elapsed) > .65 && Math.abs(spikeY - y) < 38;
     });
   }
 
   private hasWallAt(side: WallSide, y: number) {
     return wallPiecesNear(y - 170, y + 170).some((piece) => {
       const pieceY = piece.y + pieceVerticalOffset(piece, this.elapsed);
-      return piece.side === side && y >= pieceY && y <= pieceY + piece.height;
+      return piece.side === side && isWallSolid(piece, this.elapsed) && y >= pieceY && y <= pieceY + piece.height;
     });
   }
 
   private collectNearbyCoins() {
+    const collectRadius = this.bonuses.coinRadius(this.elapsed);
     for (const coin of coinsNear(this.y - 30, this.y + 30, this.worldWidth)) {
-      if (!this.collectedCoins.has(coin.id) && Math.hypot(coin.x - this.x, coin.y - this.y) < 25) {
+      if (!this.collectedCoins.has(coin.id) && Math.hypot(coin.x - this.x, coin.y - this.y) < collectRadius) {
         this.collectedCoins.add(coin.id);
         this.coins += 1;
       }
     }
+  }
+
+
+  private hitHazard() {
+    if (this.bonuses.hitHazard(this.elapsed)) this.isGameOver = true;
   }
 }

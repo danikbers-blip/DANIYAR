@@ -1,9 +1,11 @@
 import { supabase } from './supabase';
+import { claimDailyCoins } from './progress';
 
 export type DailyReturn = {
   streak: number;
   challenge: string;
-  challengePath: '/quiz' | '/alias';
+  challengePath: '/quiz' | '/alias' | '/wall-jump' | '/block-blast';
+  reward: number;
 };
 
 const challenges = [
@@ -11,6 +13,8 @@ const challenges = [
   { text: 'Угадай 10 слов в Alias', path: '/alias' as const },
   { text: 'Ответь на сложный вопрос в квизе', path: '/quiz' as const },
   { text: 'Сыграй один раунд в Alias', path: '/alias' as const },
+  { text: 'Поднимись на 50 метров в Прыгуне', path: '/wall-jump' as const },
+  { text: 'Набери 500 очков в Блок Бласт', path: '/block-blast' as const },
 ];
 
 function dateKey(date: Date) {
@@ -45,5 +49,6 @@ export async function registerDailyVisit(): Promise<DailyReturn> {
 
   const dayNumber = Math.floor(new Date(todayKey).getTime() / 86_400_000);
   const challenge = challenges[Math.abs(dayNumber) % challenges.length];
-  return { streak, challenge: challenge.text, challengePath: challenge.path };
+  const dailyCoins = await claimDailyCoins(todayKey);
+  return { streak, challenge: challenge.text, challengePath: challenge.path, reward: dailyCoins.awarded };
 }

@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { WallJumpEngine, type WallJumpSnapshot } from '../lib/wallJumpEngine';
 import { drawWallJump, WALL_JUMP_HEIGHT } from '../lib/wallJumpRenderer';
+import { getWallMap, type MonkeyId, type WallMapId } from '../lib/wallJumpCustomization';
 
 type WallJumpCanvasProps = {
   runKey: number;
   onSnapshot: (snapshot: WallJumpSnapshot) => void;
   onGameOver: (snapshot: WallJumpSnapshot) => void;
+  character: MonkeyId;
+  map: WallMapId;
 };
 
-export function WallJumpCanvas({ runKey, onSnapshot, onGameOver }: WallJumpCanvasProps) {
+export function WallJumpCanvas({ runKey, onSnapshot, onGameOver, character, map }: WallJumpCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const snapshotCallback = useRef(onSnapshot);
   const gameOverCallback = useRef(onGameOver);
@@ -35,7 +38,8 @@ export function WallJumpCanvas({ runKey, onSnapshot, onGameOver }: WallJumpCanva
       engine.setWorldWidth(width / scale);
     };
     configureCanvas();
-    drawWallJump(context, engine.snapshot(), engine);
+    const startTheme = getWallMap(map).themeIndex;
+    drawWallJump(context, engine.snapshot(), engine, character, startTheme);
     const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(configureCanvas);
     resizeObserver?.observe(canvas);
     window.addEventListener('resize', configureCanvas);
@@ -50,7 +54,7 @@ export function WallJumpCanvas({ runKey, onSnapshot, onGameOver }: WallJumpCanva
       previousTime = time;
       engine.update(deltaTime);
       const snapshot = engine.snapshot();
-      drawWallJump(context, snapshot, engine);
+      drawWallJump(context, snapshot, engine, character, startTheme);
 
       if (time - lastReport > 80 || snapshot.isGameOver) {
         snapshotCallback.current(snapshot);
@@ -69,7 +73,7 @@ export function WallJumpCanvas({ runKey, onSnapshot, onGameOver }: WallJumpCanva
       window.removeEventListener('resize', configureCanvas);
       window.cancelAnimationFrame(frame);
     };
-  }, [engine]);
+  }, [character, engine, map]);
 
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {

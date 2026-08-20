@@ -150,6 +150,30 @@ export function getTriviaFact(question: TriviaQuestion) {
 }
 
 export function getRandomQuestion(category: CategoryId, difficulty: Difficulty, previousId?: number) {
-  const available = questions.filter((item) => item.category === category && questionDifficulty(item) === difficulty && item.id !== previousId);
+  const available = [...questions, ...loadCustomQuestions()].filter((item) => item.category === category && questionDifficulty(item) === difficulty && item.id !== previousId);
   return available[Math.floor(Math.random() * available.length)];
+}
+
+const customQuestionsKey = 'six-sides-custom-questions';
+
+export function loadCustomQuestions(): TriviaQuestion[] {
+  if (typeof localStorage === 'undefined') return [];
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(customQuestionsKey) ?? '[]');
+    return Array.isArray(saved) ? saved as TriviaQuestion[] : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveCustomQuestion(question: Omit<TriviaQuestion, 'id' | 'color'>) {
+  const color = categories.find((category) => category.id === question.category)?.color ?? '#2589d8';
+  const next = [...loadCustomQuestions(), { ...question, id: Date.now(), color }];
+  localStorage.setItem(customQuestionsKey, JSON.stringify(next));
+}
+
+export function getDailyQuizEvent() {
+  const day = Math.floor(Date.now() / 86_400_000);
+  const category = categories[Math.abs(day) % categories.length];
+  return { title: `День категории «${category.name}»`, category };
 }

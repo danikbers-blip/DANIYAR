@@ -3,6 +3,11 @@
 @import './styles/cards.css';
 @import './styles/menu.css';
 @import './styles/auth.css';
+@import './styles/home.css';
+@import './styles/home-hero.css';
 @import './styles/multiplayer.css';
 @import './styles/games.css';
 @import './styles/wall-jump.css';
+@import './styles/wall-jump-setup.css';
+@import './styles/block-blast.css';
+@import './styles/profile.css';
